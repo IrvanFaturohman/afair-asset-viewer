@@ -1139,6 +1139,210 @@ function buildRocks(withCol=true){
 }
 
 // ======================================================================
+// NEW ASSETS (batch 2)
+// ======================================================================
+function buildSurau(withCol=true){
+  const g = new THREE.Group();
+  const R2 = Math.SQRT2;
+  box(g,'stone',3.4,.3,3.4,0,.15,0);
+  if (D(1)) box(g,'stone2',3.5,.06,3.5,0,.3,0);
+  box(g,'stone2',1.2,.2,.3,0,.1,1.85);
+  if (D(1)) box(g,'stone2',1.2,.1,.3,0,.05,2.15);
+  // dinding + pintu + jendela
+  box(g,'cloth2',2.4,1.6,2.4,0,1.1,0);
+  box(g,'woodDark',.6,1.1,.04,0,.85,1.21);
+  if (D(1)) box(g,'gold',.66,.06,.05,0,1.43,1.21);
+  for (const [x,z,ry] of [[1.21,-.5,PI/2],[1.21,.5,PI/2],[-1.21,-.5,PI/2],[-1.21,.5,PI/2],[-.6,-1.21,0],[.6,-1.21,0]]){
+    const w = box(g,'dark',.42,.6,.04,x,1.15,z); w.rotation.y = ry;
+    if (D(0)) box(g,'woodDark',.52,.06,.06,x,1.48,z).rotation.y = ry;
+  }
+  // tiang serambi
+  for (const sx of [-1,1]) for (const sz of [-1,1]) box(g,'wood',.14,1.8,.14,sx*1.55,1.2,sz*1.55);
+  box(g,'woodDark',3.3,.12,3.3,0,2.16,0);
+  // atap tajug tiga tingkat
+  const tier = (rt, rb, h, y, mat) => { const geo = new THREE.CylinderGeometry(rt*R2, rb*R2, h, 4); geo.rotateY(PI/4); return mk(geo, mat, g, 0, y + h/2, 0); };
+  let y = 2.22;
+  tier(1.05, 1.95, .6, y, 'roof'); y += .6;
+  box(g,'cloth2',1.5,.35,1.5,0,y+.175,0); y += .35;
+  tier(.55, 1.2, .5, y, 'roof'); y += .5;
+  if (D(1)){ box(g,'cloth2',.85,.3,.85,0,y+.15,0); y += .3; }
+  const top = new THREE.ConeGeometry(.75*R2, .7, 4); top.rotateY(PI/4);
+  mk(top, 'roof', g, 0, y+.35, 0); y += .7;
+  mk(lathe([[0,0],[.08,0],[.1,.06],[.05,.14],[.07,.2],[.02,.3],[0,.36]], S(10,5)), 'gold', g, 0,y-.04,0);
+  if (D(0)){ const p = buildGentong(false); p.scale.setScalar(.6); p.position.set(1.45,0,2.25); g.add(p); }
+  if (withCol){ colBox(g,3.4,.3,3.4,0,.15,0); colBox(g,2.4,1.6,2.4,0,1.1,0); colBox(g,3.9,y-2.1,3.9,0,(y+2.1)/2,0); colBox(g,1.2,.2,.6,0,.1,2.0); }
+  return g;
+}
+
+function buildLumbung(withCol=true){
+  const g = new THREE.Group();
+  for (const x of [-.7,.7]) for (const z of [-.6,.6]){
+    box(g,'stone',.25,.15,.25,x,.075,z);
+    box(g,'woodDark',.12,1.0,.12,x,.65,z);
+    mk(new THREE.CylinderGeometry(.2,.2,.035,S(12,6)), 'wood', g, x,1.0,z);
+  }
+  box(g,'wood',1.8,.1,1.6,0,1.2,0);
+  box(g,'rope',1.6,1.1,1.4,0,1.8,0);
+  if (D(0)) for (const yy of [1.45,2.15]) box(g,'woodDark',1.62,.04,1.42,0,yy,0);
+  if (D(1)) for (const sx of [-1,1]) for (const sz of [-1,1]) box(g,'woodDark',.06,1.1,.06,sx*.8,1.8,sz*.7);
+  box(g,'woodDark',.4,.5,.03,0,1.85,.71);
+  const roof = new THREE.Group(); roof.position.y = 2.35; roof.rotation.y = PI/2; g.add(roof);
+  gable(roof,'leafDry',1.4,1.6,1.3,0,.35);
+  mk(prism(1.4,1.3,1.58), 'rope', roof);
+  if (D(1)) box(roof,'woodDark',.08,.08,2.4,0,1.33,0);
+  // tangga
+  for (const sx of [-.18,.18]) rod(g, new V3(sx,0,1.45), new V3(sx,1.2,.85), .025, 'bamboo', 4);
+  for (let i=1;i<[5,3,2][curLod]+1;i++){ const t = i/([5,3,2][curLod]+1); box(g,'bamboo',.4,.03,.04,0,t*1.2,1.45-t*.6); }
+  if (D(1)) [[-1.05,.3],[-1.15,-.1],[1.1,.2]].forEach(([x,z],i) => { const b = mk(new THREE.CylinderGeometry(.07,.1,.4,S(8,4)), 'fYellow', g, x,.2,z); b.rotation.z = (i-1)*.15; });
+  if (withCol){ colBox(g,1.8,1.25,1.6,0,.625,0); colBox(g,1.8,1.1,1.6,0,1.8,0); colBox(g,2.3,1.35,2.1,0,3.0,0); colBox(g,.45,1.2,.6,0,.6,1.15); }
+  return g;
+}
+
+function buildBeringin(withCol=true){
+  const g = new THREE.Group();
+  const det = D(0) ? 1 : 0;
+  mk(lumpy(new THREE.CylinderGeometry(.35,.55,2.2,S(12,6),4), .08, 3), 'woodDark', g, 0,1.1,0);
+  for (let i=0;i<[7,5,3][curLod];i++){ const a = i/[7,5,3][curLod]*PI*2+.3; rod(g, new V3(Math.cos(a)*.3,.45,Math.sin(a)*.3), new V3(Math.cos(a)*.9,0,Math.sin(a)*.9), .08, 'woodDark', S(6,4)); }
+  const n = [5,4,3][curLod], ends = [];
+  for (let i=0;i<n;i++){
+    const a = i/n*PI*2, e = new V3(Math.cos(a)*1.5, 2.9, Math.sin(a)*1.5);
+    rod(g, new V3(0,1.9,0), e, .12, 'woodDark', S(6,4)); ends.push(e);
+  }
+  mk(lumpy(new THREE.IcosahedronGeometry(1.5, det), .15, 1), 'leaf', g, 0,3.6,0).scale.y = .75;
+  ends.forEach((e,i) => mk(lumpy(new THREE.IcosahedronGeometry(1.0, det), .15, i+2), i%2 && D(0) ? 'grass' : 'leaf', g, e.x*1.05, 3.1, e.z*1.05).scale.y = .7);
+  if (D(1)){ // akar gantung
+    const r = rng(7);
+    for (let i=0;i<[18,10][curLod];i++){
+      const e = ends[i%n], t = .55 + r()*.4, p = new V3(e.x*t, 1.9 + (2.9-1.9)*t, e.z*t);
+      rod(g, p, new V3(p.x+(r()-.5)*.1, .25 + r()*.9, p.z+(r()-.5)*.1), .012, 'trunk', 3);
+    }
+  }
+  if (withCol){ colCyl(g,.55,2.6,0,1.3,0); col(g, new THREE.SphereGeometry(2.3,10,8), 0,3.4,0).scale.y = .55; }
+  return g;
+}
+
+function buildNelayan(withCol=true){
+  const { g, R } = buildPerson({ shirt:'cloth2', bottom:'accent', pants:true, hat:'caping' });
+  R.rotation.x = -.6;
+  rod(g, new V3(.24,.62,.36), new V3(.3,2.45,1.3), .014, 'wood', S(6,4));
+  if (D(1)) rod(g, new V3(.3,2.45,1.3), new V3(.3,.9,1.5), .003, 'dark', 3);
+  if (D(0)) mk(new THREE.SphereGeometry(.03,6,4), 'fRed', g, .3,.9,1.5);
+  const k = buildBasket(false,false); k.scale.set(.42,.6,.42); k.position.set(-.31,.5,.05); g.add(k);
+  rod(g, new V3(-.31,.66,.05), new V3(.12,1.18,-.05), .01, 'rope', 3);
+  for (let i=0;i<[3,2,1][curLod];i++){
+    const x = -.31+(i-1)*.06, f = mk(new THREE.IcosahedronGeometry(.07,0), 'metal', g, x,.72,.05+(i%2)*.03);
+    f.scale.set(.5,1.5,.45); f.rotation.z = (i-1)*.3;
+    if (D(0)) mk(new THREE.ConeGeometry(.04,.06,4), 'metal', g, x,.86,.05+(i%2)*.03).rotation.x = PI;
+  }
+  if (D(1)){ const net = mk(new THREE.TorusGeometry(.2,.05,S(5,3),S(14,6)), 'rope', g, -.05,1.12,-.12); net.rotation.set(.3,.6,1.1); }
+  if (withCol){ col(g, new THREE.CapsuleGeometry(.22,1.15,3,8), 0,.8,0); colBox(g,.15,1.9,1.1,.27,1.5,.85); colCyl(g,.18,.4,-.31,.62,.05); }
+  return g;
+}
+
+function kujangPts(){ return [[-.015,0],[.02,0],[.045,.06],[.03,.12],[.065,.17],[.035,.19],[.042,.28],[.022,.36],[-.008,.45],[-.02,.36],[-.04,.3],[-.075,.26],[-.045,.24],[-.035,.16],[-.025,.08]]; }
+function buildKujang(withCol=true){
+  const g = new THREE.Group();
+  const kx = -.1, sx = .15;
+  stand(g);
+  mk(new THREE.CylinderGeometry(.04,.05,.06,S(10,5)), 'woodDark', g, kx,.08,0);
+  mk(lathe([[0,0],[.02,0],[.026,.04],[.018,.08],[.028,.11],[.015,.13],[0,.14]], S(12,5)), 'woodDark', g, kx,.1,0);
+  mk(new THREE.CylinderGeometry(.024,.024,.02,S(10,5)), 'gold', g, kx,.245,0);
+  mk(extrude(kujangPts(), .006, .003, S(6,2)), 'blade', g, kx,.255,0);
+  if (D(0)) [[.0,.18],[.0,.23],[.004,.28],[.006,.33],[-.01,.14]].forEach(([x,y]) => mk(new THREE.CylinderGeometry(.007,.007,.016,6), 'dark', g, kx+x,.255+y,0).rotation.x = PI/2);
+  if (D(1)){
+    mk(extrude(kujangPts().map(([x,y]) => [x*1.3,y*1.06]), .03, .005, S(6,2)), 'wood', g, sx,.08,0);
+    if (D(0)) box(g,'gold',.07,.02,.035,sx,.2,0);
+  }
+  if (withCol){ colBox(g,.5,.06,.18,0,.03,0); colBox(g,.13,.62,.03,kx,.4,0); if (D(1)) colBox(g,.15,.5,.05,sx,.32,0); }
+  return g;
+}
+
+function buildBakso(withCol=true){
+  const g = new THREE.Group();
+  box(g,'accent',1.3,.6,.6,0,.75,0);
+  box(g,'wood',1.36,.05,.66,0,1.075,0);
+  if (D(1)) box(g,'cloth2',1.0,.3,.02,0,.76,.31);
+  for (const z of [-.4,.4]){ const w = wheel(.28,8); w.position.set(.15,.28,z); g.add(w); }
+  mk(new THREE.CylinderGeometry(.02,.02,.82,S(6,4)), 'metal', g, .15,.28,0).rotation.x = PI/2;
+  for (const z of [-.25,.25]){
+    box(g,'woodDark',.05,.45,.05,-.55,.225,z);
+    rod(g, new V3(-.65,.95,z), new V3(-1.2,.9,z), .022, 'woodDark', S(6,4));
+  }
+  // etalase kaca
+  mk(new THREE.BoxGeometry(.8,.45,.56), clearMat, g, -.22,1.325,0).userData.noShadow = true;
+  if (D(1)){
+    for (const sx of [-1,1]) for (const sz of [-1,1]) box(g,'metal',.025,.45,.025,-.22+sx*.4,1.325,sz*.28);
+    box(g,'metal',.82,.025,.58,-.22,1.56,0);
+    for (let i=0;i<[8,4][curLod];i++) mk(new THREE.SphereGeometry(.045,S(8,4),S(6,3)), 'cloth2', g, -.48+(i%4)*.12,1.15,-.1+Math.floor(i/4)*.14);
+    mk(new THREE.CylinderGeometry(.12,.12,.08,S(10,5)), 'fYellow', g, -.05,1.14,.05);
+  }
+  // panci kuah
+  mk(lathe([[0,0],[.2,0],[.22,.02],[.22,.34],[.2,.35],[0,.35]], S(16,6)), 'metal', g, .4,1.1,0);
+  mk(new THREE.SphereGeometry(.22,S(14,6),S(4,2),0,PI*2,0,PI/2), 'metal', g, .4,1.45,0).scale.y = .3;
+  if (D(1)) mk(new THREE.SphereGeometry(.03,6,4), 'dark', g, .4,1.52,0);
+  if (D(1)) for (let i=0;i<3;i++) mk(lathe([[0,0],[.05,0],[.09,.06],[.08,.06],[0,.02]], S(12,5)), 'cloth2DS', g, .02,1.1+i*.04,.2);
+  if (D(0)){ mk(new THREE.CylinderGeometry(.03,.03,.16,6), 'fRed', g, .1,1.18,-.2); mk(new THREE.CylinderGeometry(.03,.03,.16,6), 'dark', g, .17,1.18,-.2); }
+  // atap
+  for (const sx of [-1,1]) for (const sz of [-1,1]) rod(g, new V3(sx*.6,1.1,sz*.3), new V3(sx*.6,1.9,sz*.3), .015, 'metal', 4);
+  box(g,'cloth1',1.5,.05,.8,0,1.93,0);
+  if (D(1)) for (let i=0;i<[7,4][curLod];i++) box(g, i%2 ? 'cloth2' : 'cloth1', 1.5/[7,4][curLod],.12,.02, -.75+(i+.5)*1.5/[7,4][curLod],1.85,.41);
+  if (withCol){ colBox(g,1.36,1.0,.9,0,.6,0); colBox(g,1.5,.85,.8,0,1.53,0); colBox(g,.6,.12,.6,-.95,.92,0); }
+  return g;
+}
+
+function buildTumpeng(withCol=true){
+  const g = new THREE.Group();
+  mk(lathe([[0,0],[.5,0],[.56,.06],[.58,.07]], S(24,8)), 'ropeDS', g);
+  ring(g,'woodDark',.575,.015,.07);
+  if (D(1)){ const l = mk(new THREE.CircleGeometry(.5,S(16,6)), 'leafDS', g, 0,.012,0); l.rotation.x = -PI/2; }
+  mk(new THREE.ConeGeometry(.2,.55,S(16,6)), 'fYellow', g, 0,.3,0);
+  mk(new THREE.ConeGeometry(.02,.1,5), 'fRed', g, 0,.62,0);
+  const n = [10,7,4][curLod];
+  for (let i=0;i<n;i++){
+    const a = i/n*PI*2, x = Math.cos(a)*.36, z = Math.sin(a)*.36, t = i%5;
+    if (t===0){ const e = mk(new THREE.SphereGeometry(.045,S(8,4),S(6,3)), 'cloth2', g, x,.05,z); e.scale.set(1,.7,1.3); }
+    else if (t===1) mk(lumpy(new THREE.IcosahedronGeometry(.06,0), .15, i), 'coco', g, x,.06,z);
+    else if (t===2) box(g,'sack',.09,.03,.06,x,.035,z).rotation.y = a;
+    else if (t===3) mk(new THREE.IcosahedronGeometry(.055,0), 'leaf', g, x,.05,z).scale.y = .6;
+    else { const k = mk(new THREE.CylinderGeometry(.065,.065,.01,S(10,5)), 'cloth2', g, x,.06,z); k.rotation.x = .4; }
+  }
+  if (withCol){ colCyl(g,.58,.1,0,.05,0); col(g, new THREE.ConeGeometry(.22,.62,8), 0,.33,0); }
+  return g;
+}
+
+function gunungan(){
+  const g = new THREE.Group();
+  mk(extrude([[-.2,0],[.2,0],[.22,.12],[.17,.32],[.09,.52],[0,.66],[-.09,.52],[-.17,.32],[-.22,.12]], .012, .003), 'roof', g);
+  if (D(1)) mk(extrude([[-.13,.06],[.13,.06],[.14,.14],[.1,.3],[.05,.44],[0,.53],[-.05,.44],[-.1,.3],[-.14,.14]], .004, 0), 'gold', g, 0,0,.009);
+  if (D(0)){ box(g,'woodDark',.025,.3,.006,0,.25,.013); for (const s of [-1,1]) box(g,'leaf',.1,.02,.006,s*.04,.3,.013).rotation.z = s*.5; }
+  return g;
+}
+function wayangFigure(mat){
+  const g = new THREE.Group();
+  mk(extrude([[-.08,0],[.08,0],[.06,.18],[.09,.2],[.05,.28],[.06,.36],[.03,.42],[.035,.46],[.07,.47],[.03,.49],[.035,.55],[-.02,.57],[-.03,.47],[-.04,.4],[-.06,.3],[-.05,.18]], .008, .002), mat, g);
+  if (D(1)) mk(extrude([[-.035,.5],[.035,.5],[.04,.56],[.0,.62],[-.04,.56]], .006, 0), 'gold', g, 0,0,.004);
+  for (const s of [-1,1]){
+    const arm = box(g,'gold',.018,.26,.008,s*.05,.26,.005); arm.rotation.z = s*.35;
+    if (D(1)) rod(g, new V3(s*.1,.15,-.012), new V3(s*.16,-.2,-.012), .004, 'woodDark', 3);
+  }
+  rod(g, new V3(0,-.35,-.01), new V3(0,.4,-.01), .007, 'woodDark', 4);
+  return g;
+}
+function buildWayang(withCol=true){
+  const g = new THREE.Group();
+  mk(new THREE.CylinderGeometry(.12,.12,1.6,S(12,6)), 'trunk', g, 0,.2,0).rotation.z = PI/2;
+  if (D(0)) for (const x of [-.6,-.2,.2,.6]) ring(g,'leafDry',.122,.008,.2,x).rotation.set(0,PI/2,0);
+  for (const x of [-.7,.7]) box(g,'woodDark',.1,.1,.4,x,.05,0);
+  const gn = gunungan(); gn.position.set(0,.4,0); gn.scale.setScalar(1.25); g.add(gn);
+  rod(g, new V3(0,.2,-.01), new V3(0,.7,-.01), .008, 'woodDark', 4);
+  const a = wayangFigure('accent'); a.position.set(-.45,.55,0); g.add(a);
+  const b = wayangFigure('roof'); b.position.set(.45,.55,0); b.rotation.y = PI; g.add(b);
+  if (D(1)){ const l = buildLamp(false,false); l.scale.setScalar(.45); l.position.set(0,0,.45); g.add(l); }
+  if (withCol){ colBox(g,1.6,.32,.3,0,.16,0); colBox(g,1.3,.95,.06,0,.85,0); }
+  return g;
+}
+
+// ======================================================================
 // TEXTURE PACK + DEMO
 // ======================================================================
 const TEX = [['kayu','Kayu Planks'],['bata','Bata Merah'],['batik','Batik Kawung'],['anyaman','Anyaman Bambu'],['genteng','Genteng'],['batu','Batu Paving'],['bambu','Bambu'],['kapur','Tembok Kapur'],['tanah','Tanah']];
@@ -1218,6 +1422,12 @@ const ASSETS = {
                desc:'Set batu organik, semak berbunga, dan rumput untuk mengisi sela level.' },
   demo:      { g:'env', ico:'🎬', id:'MAP_AFS_DesaPasar',    name:'Demo Scene: Desa Pasar', cat:'Demo Scene', build:buildDemo,
                desc:'Hampir semua aset disusun jadi satu desa pasar di atas grid 1×1 m, seperti demo scene yang ikut di setiap paket.' },
+  surau:     { g:'env', ico:'🕌', id:'SM_AFS_SurauTajug',  name:'Surau Atap Tajug', cat:'Bangunan · Landmark', build:buildSurau,
+               desc:'Surau dengan atap tajug tiga tingkat dan mustaka emas di puncaknya, berdiri di atas umpak batu dengan serambi bertiang.' },
+  lumbung:   { g:'env', ico:'🌾', id:'SM_AFS_LumbungPadi', name:'Lumbung Padi', cat:'Bangunan', build:buildLumbung,
+               desc:'Lumbung panggung beratap ijuk dengan piringan penahan tikus di tiap tiang, tangga bambu, dan ikatan padi.' },
+  beringin:  { g:'env', ico:'🌳', id:'SM_AFS_PohonBeringin', name:'Pohon Beringin', cat:'Vegetasi · Landmark', build:buildBeringin,
+               desc:'Beringin tua dengan tajuk rimbun, akar papan di pangkal, dan akar gantung yang ikut berkurang di LOD rendah.' },
   // Karakter
   pedagang:  { g:'char', ico:'🧑‍🌾', id:'SK_AFS_Pedagang', name:'Pedagang Pikulan', cat:'Karakter', build:buildMerchant,
                desc:'Pedagang bercaping dan bersarung yang membawa pikulan dua keranjang.' },
@@ -1227,6 +1437,8 @@ const ASSETS = {
                desc:'Prajurit berikat kepala yang membawa tombak dan tameng, siap jadi NPC penjaga.' },
   jamu:      { g:'char', ico:'🧺', id:'SK_AFS_PenjualJamu', name:'Penjual Jamu Gendong', cat:'Karakter', build:buildJamu,
                desc:'Penjual jamu berkonde yang menggendong bakul berisi botol jamu warna-warni.' },
+  nelayan:   { g:'char', ico:'🎣', id:'SK_AFS_Nelayan', name:'Nelayan', cat:'Karakter', build:buildNelayan,
+               desc:'Nelayan bercaping dengan joran pancing, kepis berisi ikan di pinggang, dan jala tergulung di bahu.' },
   // Senjata
   keris:     { g:'weapon', ico:'🗡️', id:'SM_AFS_KerisLuk7', name:'Keris Luk 7', cat:'Senjata', build:buildKeris,
                desc:'Keris berbilah 7 luk dengan hulu, selut, ganja, dan warangka di atas dudukan pajangan.' },
@@ -1236,6 +1448,8 @@ const ASSETS = {
                desc:'Golok berbilah lebar dengan gagang kayu dan sarungnya.' },
   tameng:    { g:'weapon', ico:'🛡️', id:'SM_AFS_TamengDayak', name:'Tameng Dayak', cat:'Senjata · Pertahanan', build:buildTameng,
                desc:'Tameng panjang bermotif khas Dayak dengan pola segitiga dan mata di tengah.' },
+  kujang:    { g:'weapon', ico:'🗡️', id:'SM_AFS_Kujang', name:'Kujang', cat:'Senjata', build:buildKujang,
+               desc:'Kujang khas Sunda dengan bilah berlekuk, lubang mata di bilah, dan sarung kayu, di atas dudukan pajangan.' },
   // Kendaraan
   gerobak:   { g:'vehicle', ico:'🛒', id:'SM_AFS_Gerobak', name:'Gerobak Kayu', cat:'Kendaraan', build:buildCart,
                desc:'Gerobak dorong dua roda lengkap dengan muatan. Roda terpisah untuk animasi.' },
@@ -1243,6 +1457,8 @@ const ASSETS = {
                desc:'Becak roda tiga dengan kap kain, kursi penumpang, dan rangka sepeda. Tiga roda terpisah.' },
   jukung:    { g:'vehicle', ico:'⛵', id:'SM_AFS_Jukung',  name:'Perahu Jukung', cat:'Kendaraan · Air', build:buildJukung,
                desc:'Perahu bercadik khas Bali dengan layar segitiga dan dayung.' },
+  bakso:     { g:'vehicle', ico:'🍜', id:'SM_AFS_GerobakBakso', name:'Gerobak Bakso', cat:'Kendaraan · Dagang', build:buildBakso,
+               desc:'Gerobak dorong pedagang bakso dengan etalase kaca, panci kuah, mangkok, botol saus, dan atap kain.' },
   // Props
   keranjang: { g:'props', ico:'🧺', id:'SM_AFS_Keranjang', name:'Keranjang Anyaman', cat:'Props', build:buildBasket,
                desc:'Keranjang bambu anyaman berisi buah. Jumlah buah ikut berkurang di LOD rendah.' },
@@ -1268,6 +1484,10 @@ const ASSETS = {
                desc:'Bedug besar di atas penyangga kayu, dengan pasak kulit dan pemukul.' },
   angklung:  { g:'props', ico:'🎶', id:'SM_AFS_Angklung',  name:'Angklung (Set 3)', cat:'Props · Musik', build:buildAngklung,
                desc:'Tiga angklung bambu dengan ukuran berbeda.' },
+  tumpeng:   { g:'props', ico:'🍚', id:'SM_AFS_Tumpeng', name:'Tumpeng', cat:'Props · Makanan', build:buildTumpeng,
+               desc:'Nasi tumpeng kuning di atas tampah beralas daun pisang, dikelilingi telur, ayam, tempe, sayur, dan kerupuk.' },
+  wayang:    { g:'props', ico:'🎭', id:'SM_AFS_WayangKulit', name:'Wayang Kulit (Set)', cat:'Props · Seni', build:buildWayang,
+               desc:'Gunungan dan dua tokoh wayang kulit tertancap di batang pisang, lengkap dengan gapit dan lampu blencong.' },
   // Texture Pack
   tekstur:   { g:'tex', ico:'🎨', id:'T_AFS_NusantaraPBR', name:'Material Nusantara', cat:'Texture Pack · PBR', build:buildTexPack,
                desc:'9 material siap pakai: kayu, bata, batik kawung, anyaman, genteng, paving, bambu, tembok kapur, dan tanah.' },

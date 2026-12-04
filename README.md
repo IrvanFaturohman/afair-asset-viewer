@@ -5,15 +5,15 @@ Semua model dibuat secara prosedural dengan [Three.js](https://threejs.org), tan
 
 **Demo:** https://irvanfaturohman.github.io/afair-asset-viewer/
 
-## Isi paket (35 aset)
+## Isi paket (43 aset)
 
 | Kategori | Aset |
 |---|---|
-| Environment Kit | Lapak Pasar Joglo, Rumah Panggung, Gapura Candi Bentar, Pos Ronda, Pagar Bambu Modular, Jalan Modular, Pohon Pisang, Pohon Kelapa, Rumpun Bambu, Batu & Semak, Demo Scene Desa Pasar |
-| Karakter | Pedagang Pikulan, Petani, Prajurit Kerajaan, Penjual Jamu Gendong |
-| Senjata | Keris Luk 7, Tombak, Golok, Tameng Dayak |
-| Kendaraan | Gerobak Kayu, Becak, Perahu Jukung |
-| Props | Keranjang, Kendi, Gentong, Petromaks, Obor, Karung, Lesung & Alu, Tampah Sayur, Meja & Lincak, Gong, Bedug, Angklung |
+| Environment Kit | Lapak Pasar Joglo, Rumah Panggung, Gapura Candi Bentar, Pos Ronda, Pagar Bambu Modular, Jalan Modular, Pohon Pisang, Pohon Kelapa, Rumpun Bambu, Batu & Semak, Surau Atap Tajug, Lumbung Padi, Pohon Beringin, Demo Scene Desa Pasar |
+| Karakter | Pedagang Pikulan, Petani, Prajurit Kerajaan, Penjual Jamu Gendong, Nelayan |
+| Senjata | Keris Luk 7, Tombak, Golok, Tameng Dayak, Kujang |
+| Kendaraan | Gerobak Kayu, Becak, Perahu Jukung, Gerobak Bakso |
+| Props | Keranjang, Kendi, Gentong, Petromaks, Obor, Karung, Lesung & Alu, Tampah Sayur, Meja & Lincak, Gong, Bedug, Angklung, Tumpeng, Wayang Kulit |
 | Texture Pack | 9 material PBR (kayu, bata, batik kawung, anyaman, genteng, paving, bambu, tembok kapur, tanah) |
 
 ## Fitur viewer
